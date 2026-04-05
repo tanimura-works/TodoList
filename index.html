@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TODO</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ========== HEADER ========== -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Todoリスト</h1>
+      <div class="date" id="today-date"></div>
+    </div>
+    <div class="nav">
+      <button class="nav-btn active" onclick="switchView('todo', this)">TODAY</button>
+      <button class="nav-btn" onclick="switchView('all', this)">ALL</button>
+      <button class="nav-btn accent" onclick="openModal()">+ 追加</button>
+    </div>
+  </div>
+
+  <!-- ========== TODAY VIEW ========== -->
+  <section id="view-todo">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="view-meta" id="todo-meta"></div>
+    <div class="task-list" id="todo-list"></div>
+  </section>
+
+  <!-- ========== ALL VIEW ========== -->
+  <section id="view-all" style="display:none;">
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" onclick="setAllFilter('all', this)">すべて</button>
+        <button class="filter-btn" onclick="setAllFilter('active', this)">未完了</button>
+        <button class="filter-btn" onclick="setAllFilter('done', this)">完了済み</button>
+      </div>
+      <input class="search-input" id="search-input" type="text" placeholder="検索..." oninput="renderAll()" />
+    </div>
+    <div class="task-list" id="all-list"></div>
+  </section>
+
+</div>
+
+<!-- ========== MODAL ========== -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">タスクを追加</span>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label class="field-label">日付 <span class="required">*</span></label>
+        <div class="date-time-row">
+          <input class="field-input" type="date" id="f-date" />
+          <input class="field-input time-input" type="time" id="f-time" placeholder="--:--" />
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">タスク名 <span class="required">*</span></label>
+        <input class="field-input" type="text" id="f-name" placeholder="タスク名を入力..." />
+      </div>
+      <div class="field">
+        <label class="field-label">カテゴリ</label>
+        <select class="field-input" id="f-cat">
+          <option value="">なし</option>
+          <option value="work">仕事</option>
+          <option value="personal">個人</option>
+          <option value="urgent">急ぎ</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">メモ <span class="optional">任意</span></label>
+        <textarea class="field-input" id="f-memo" rows="3" placeholder="メモを入力..."></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">URL <span class="optional">任意</span></label>
+        <input class="field-input" type="url" id="f-url" placeholder="https://..." />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal()">キャンセル</button>
+      <button class="btn-primary" id="modal-submit" onclick="submitModal()">追加する</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
